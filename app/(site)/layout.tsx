@@ -14,7 +14,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     <div className="site-shell">
       <header className="site-header">
         <Link className="brand" href="/" aria-label="PFI home">
-          <span className="brand-mark" aria-hidden="true">P</span>
+          <span className="brand-mark" aria-hidden="true" />
           <span>PFI</span>
         </Link>
         <nav className="main-navigation" aria-label="Main navigation">

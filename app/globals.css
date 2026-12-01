@@ -41,15 +41,15 @@ body {
   justify-content: space-between;
   gap: 32px;
   padding: 0 clamp(24px, 7vw, 104px);
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+  background: #075b38;
+  border-bottom: 0;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
   font-size: 19px;
   font-weight: 750;
@@ -57,15 +57,16 @@ body {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: var(--green);
-  color: #fff;
-  font-size: 17px;
-  letter-spacing: 0;
+  width: 42px;
+  height: 42px;
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: #f6ffe9;
+  background-image: url("/homepage-frame.png");
+  background-repeat: no-repeat;
+  background-size: 1200% 4375%;
+  background-position: 3.5% 13.5%;
 }
 
 .main-navigation {
@@ -77,7 +78,7 @@ body {
 }
 
 .main-navigation a {
-  color: #48564e;
+  color: #fff;
   text-decoration: none;
   font-size: 14px;
   font-weight: 550;
@@ -85,7 +86,7 @@ body {
 }
 
 .main-navigation a:hover,
-.main-navigation a:focus-visible { color: var(--green); }
+.main-navigation a:focus-visible { color: #f7bf16; }
 
 .page-content {
   flex: 1;
@@ -109,17 +110,76 @@ body {
   justify-content: space-between;
   gap: 20px;
   padding: 0 clamp(24px, 7vw, 104px);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  background: #fff;
+  border-top: 0;
+  color: #fff;
+  background: #075b38;
   font-size: 12px;
 }
 
 .site-footer span:first-child {
-  color: var(--green);
+  color: #f7bf16;
   font-size: 13px;
   font-weight: 750;
   letter-spacing: .1em;
+}
+
+.home-page {
+  flex: 1;
+  padding: 0;
+}
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.68;
+  overflow: hidden;
+  background: #080808;
+}
+
+.home-hero__image {
+  position: absolute;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-hero__title {
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  left: 5%;
+  width: 62%;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(40px, 6.4vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.home-hero__quote-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: normal;
+  clip-path: inset(50%);
+}
+
+.home-hero__cta {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  width: 7%;
+  height: 10%;
+  border-radius: 3px;
+}
+
+.home-hero__cta:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
 }
 
 @media (max-width: 760px) {
@@ -135,6 +195,76 @@ body {
   .main-navigation { justify-content: flex-start; gap: 13px 22px; }
 }
 
+@media (max-width: 680px) {
+  .home-hero {
+    aspect-ratio: 1.68;
+  }
+
+  .home-hero__title {
+    top: 8%;
+    left: 5%;
+    width: 62%;
+    font-size: clamp(19px, 5.3vw, 36px);
+    line-height: 1.12;
+  }
+}
+
 @media (max-width: 420px) {
   .site-footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 7px; }
+}
+
+.home-about {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding: clamp(54px, 8vw, 112px) 0 clamp(72px, 10vw, 144px);
+}
+
+.home-about h2 {
+  margin: 0 0 clamp(32px, 5vw, 64px);
+  color: #101510;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 450;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+.home-about__content {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 128px);
+}
+
+.home-about__mascot {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  justify-self: center;
+  background-image: url("/homepage-frame.png");
+  background-repeat: no-repeat;
+  background-size: 455% 1660%;
+  background-position: 13.8% 22%;
+}
+
+.home-about__content p {
+  max-width: 720px;
+  margin: 0;
+  color: #27352c;
+  font-size: clamp(17px, 1.8vw, 23px);
+  line-height: 1.75;
+}
+
+@media (max-width: 680px) {
+  .home-about {
+    width: min(100% - 40px, 1440px);
+    padding-top: 52px;
+  }
+
+  .home-about h2 { margin-bottom: 28px; }
+
+  .home-about__content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-about__mascot { width: min(64vw, 240px); }
 }
