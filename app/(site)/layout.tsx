@@ -26,7 +26,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       {children}
       <footer className="site-footer">
         <span>PFI</span>
-        <span>People · Learning · Community</span>
+        <span>Personal Finance Initiative</span>
       </footer>
     </div>
   );

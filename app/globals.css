@@ -4,9 +4,12 @@
   --ink: #17251f;
   --muted: #69766f;
   --line: #e6ebe7;
-  --paper: #fbfcfa;
-  --green: #245a43;
-  --soft-green: #edf4ee;
+  --paper: #ffffff;
+  --green: #06582f;
+  --leaf-green: #61a344;
+  --soft-green: #eaffe1;
+  --gold: #f5bd15;
+  --site-header-height: 82px;
 }
 
 @theme inline {
@@ -24,7 +27,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "TT Norms", Arial, Helvetica, sans-serif;
 }
 
 .site-shell {
@@ -41,7 +44,7 @@ body {
   justify-content: space-between;
   gap: 32px;
   padding: 0 clamp(24px, 7vw, 104px);
-  background: #075b38;
+  background: #06582f;
   border-bottom: 0;
 }
 
@@ -57,16 +60,20 @@ body {
 }
 
 .brand-mark {
-  width: 42px;
+  width: 46px;
   height: 42px;
   display: inline-block;
   flex: 0 0 auto;
-  border-radius: 50%;
-  background-color: #f6ffe9;
-  background-image: url("/homepage-frame.png");
-  background-repeat: no-repeat;
-  background-size: 1200% 4375%;
-  background-position: 3.5% 13.5%;
+  background: url("/pfi-pig-logo.png") center / contain no-repeat;
+  -webkit-mask-image: url("/pfi-pig-logo-mask.png");
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("/pfi-pig-logo-mask.png");
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
 }
 
 .main-navigation {
@@ -86,7 +93,7 @@ body {
 }
 
 .main-navigation a:hover,
-.main-navigation a:focus-visible { color: #f7bf16; }
+.main-navigation a:focus-visible { color: var(--gold); }
 
 .page-content {
   flex: 1;
@@ -112,12 +119,12 @@ body {
   padding: 0 clamp(24px, 7vw, 104px);
   border-top: 0;
   color: #fff;
-  background: #075b38;
+  background: #06582f;
   font-size: 12px;
 }
 
 .site-footer span:first-child {
-  color: #f7bf16;
+  color: var(--gold);
   font-size: 13px;
   font-weight: 750;
   letter-spacing: .1em;
@@ -130,59 +137,169 @@ body {
 
 .home-hero {
   position: relative;
+  isolation: isolate;
   width: 100%;
-  aspect-ratio: 1.68;
+  aspect-ratio: 4 / 3;
+  margin: 0;
   overflow: hidden;
   background: #080808;
 }
 
-.home-hero__image {
+.home-hero__photo {
   position: absolute;
+  z-index: -1;
+  inset: 0;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 39%;
+}
+
+.home-hero__title-panel {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 0;
+  width: 69%;
+  height: 38%;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: #050505;
 }
 
 .home-hero__title {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 8%;
   left: 5%;
   width: 62%;
   margin: 0;
   color: #fff;
-  font-size: clamp(40px, 6.4vw, 70px);
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  font-size: clamp(32px, 6.4vw, 70px);
   font-weight: 400;
   letter-spacing: -.035em;
   line-height: 1.12;
+}
+
+.home-hero__quote {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 41%;
+  background: transparent;
+  color: #080808;
+}
+
+.home-hero__quote::before {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  content: "";
+  clip-path: polygon(96% 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--gold);
+  pointer-events: none;
+}
+
+.home-hero__quote blockquote {
+  position: absolute;
+  z-index: 7;
+  top: 56%;
+  right: 4.5%;
+  width: 45%;
+  margin: 0;
+  font-family: "TT Norms", "Courier New", monospace;
+  font-size: clamp(13px, 1.6vw, 20px);
+  font-weight: 600;
+  line-height: 1.43;
+}
+
+.home-hero__green-panel {
+  position: absolute;
+  inset: auto auto 0 0;
+  pointer-events: none;
+}
+
+.home-hero__green-panel--dark {
+  z-index: 4;
+  width: 36%;
+  height: 34%;
+  clip-path: polygon(0 0, 100% 76%, 88% 100%, 0 100%);
+  background: var(--green);
+}
+
+.home-hero__green-panel--light {
+  z-index: 5;
+  width: 84%;
+  height: 48%;
+  clip-path: polygon(35% 100%, 70% 100%, 100% 0, 80% 0, 66% 58%);
+  background: var(--leaf-green);
+}
+
+.home-hero__mascot {
+  position: absolute;
+  z-index: 6;
+  bottom: 4.7%;
+  left: 3.1%;
+  width: clamp(58px, 8.4vw, 78px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eaffe1;
+}
+
+.home-hero__mascot::after {
+  position: absolute;
+  inset: 13%;
+  content: "";
+  background: url("/pfi-pig-logo.png") center / contain no-repeat;
+  -webkit-mask-image: url("/pfi-pig-logo-mask.png");
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("/pfi-pig-logo-mask.png");
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+.home-hero__cta {
+  position: absolute;
+  z-index: 7;
+  right: 4.5%;
+  bottom: 4.5%;
+  display: flex;
+  width: 48%;
+  height: clamp(24px, 4vw, 42px);
+  align-items: center;
+  justify-content: flex-end;
+  color: #080808;
+}
+
+.home-hero__cta svg {
+  width: min(64px, 42%);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  transition: transform 180ms ease;
+}
+
+.home-hero__cta:hover svg { transform: translateX(4px); }
+
+.home-hero__cta:focus-visible {
+  border-radius: 3px;
+  outline: 3px solid #080808;
+  outline-offset: 3px;
 }
 
 .home-hero__quote-text {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: normal;
   clip-path: inset(50%);
 }
 
-.home-hero__cta {
-  position: absolute;
-  right: 4%;
-  bottom: 5%;
-  width: 7%;
-  height: 10%;
-  border-radius: 3px;
-}
-
-.home-hero__cta:focus-visible {
-  outline: 3px solid #111;
-  outline-offset: 3px;
-}
-
 @media (max-width: 760px) {
+  :root { --site-header-height: 128px; }
+
   .site-header {
     align-items: flex-start;
     flex-direction: column;
@@ -197,15 +314,63 @@ body {
 
 @media (max-width: 680px) {
   .home-hero {
-    aspect-ratio: 1.68;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .home-hero__title-panel {
+    width: 100%;
+    height: 39%;
+    clip-path: polygon(0 0, 100% 0, 71% 69%, 0 100%);
   }
 
   .home-hero__title {
-    top: 8%;
+    top: 5%;
     left: 5%;
-    width: 62%;
-    font-size: clamp(19px, 5.3vw, 36px);
-    line-height: 1.12;
+    width: 88%;
+    font-size: clamp(27px, 7.2vw, 38px);
+    line-height: 1.04;
+  }
+
+  .home-hero__quote {
+    inset: auto 0 0 auto;
+    width: 67%;
+    height: 55%;
+  }
+
+  .home-hero__quote::before {
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .home-hero__quote blockquote {
+    top: 24%;
+    right: 7%;
+    width: 60%;
+    font-size: clamp(11px, 3vw, 14px);
+  }
+
+  .home-hero__cta {
+    right: 7%;
+    bottom: 5%;
+    width: 67%;
+  }
+
+  .home-hero__green-panel--dark {
+    width: 55%;
+    height: 31%;
+    clip-path: polygon(0 0, 100% 75%, 77% 100%, 0 100%);
+  }
+
+  .home-hero__green-panel--light {
+    width: 82%;
+    height: 38%;
+    clip-path: polygon(27% 100%, 58% 100%, 100% 0, 76% 0, 61% 53%);
+  }
+
+  .home-hero__mascot {
+    bottom: 3.5%;
+    left: 4%;
+    width: 58px;
   }
 }
 
@@ -222,35 +387,11 @@ body {
 .home-about h2 {
   margin: 0 0 clamp(32px, 5vw, 64px);
   color: #101510;
+  font-family: Futura, "Trebuchet MS", sans-serif;
   font-size: clamp(42px, 6vw, 76px);
   font-weight: 450;
   letter-spacing: -.045em;
   line-height: 1;
-}
-
-.home-about__content {
-  display: grid;
-  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(36px, 8vw, 128px);
-}
-
-.home-about__mascot {
-  width: min(100%, 320px);
-  aspect-ratio: 1;
-  justify-self: center;
-  background-image: url("/homepage-frame.png");
-  background-repeat: no-repeat;
-  background-size: 455% 1660%;
-  background-position: 13.8% 22%;
-}
-
-.home-about__content p {
-  max-width: 720px;
-  margin: 0;
-  color: #27352c;
-  font-size: clamp(17px, 1.8vw, 23px);
-  line-height: 1.75;
 }
 
 @media (max-width: 680px) {
@@ -261,10 +402,279 @@ body {
 
   .home-about h2 { margin-bottom: 28px; }
 
-  .home-about__content {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+}
 
-  .home-about__mascot { width: min(64vw, 240px); }
+html { scroll-behavior: smooth; }
+
+.page-content h1,
+.content-section > h2,
+.person-card__body h2,
+.event-card h3,
+.location-card h2,
+.statement-card h2 {
+  font-family: Futura, "Trebuchet MS", sans-serif;
+}
+
+.person-grid,
+.statement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.person-card,
+.event-card,
+.location-card,
+.statement-card {
+  overflow: hidden;
+  border: 1px solid #dce8d8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.person-card__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--soft-green);
+}
+
+.person-card__image { object-fit: cover; }
+
+.person-card__initials {
+  color: var(--green);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+
+.person-card__body { padding: 20px; }
+
+.person-card__body h2,
+.event-card h3,
+.location-card h2,
+.statement-card h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.person-card__meta,
+.event-card__date,
+.event-card__topic,
+.location-card__address {
+  color: #536653;
+  font-size: 14px;
+}
+
+.person-card__meta { margin: 7px 0 0; }
+
+.person-card__bio,
+.event-card > p:last-child,
+.location-card > p:last-child,
+.statement-card p {
+  margin: 14px 0 0;
+  color: #39483b;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.event-list,
+.location-list { display: grid; gap: 16px; }
+
+.event-card,
+.location-card,
+.statement-card { padding: 22px; }
+
+.event-card__date { margin: 0 0 8px; }
+.event-card__topic,
+.location-card__address { margin: 8px 0 0; }
+
+.empty-state {
+  margin-top: 28px;
+  color: #536653;
+  font-size: 15px;
+}
+
+.content-section { margin-top: 52px; }
+
+.content-section > h2 {
+  margin: 0 0 20px;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -.025em;
+}
+
+.home-info-section {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.home-section-title {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  letter-spacing: -.035em;
+}
+
+.home-section-title { font-size: clamp(32px, 4.5vw, 54px); }
+.home-mission {
+  width: min(100% - 48px, 1440px);
+  margin: clamp(56px, 8vw, 112px) auto;
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 22px;
+  background: var(--green);
+  color: #fff;
+}
+
+.home-mission .home-section-title { color: #fff; }
+
+.home-mission p,
+.home-story-copy p,
+.home-curriculum p {
+  max-width: 1100px;
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 22px);
+  line-height: 1.7;
+}
+
+.home-about h2 { max-width: 1100px; }
+
+.home-story-copy p + p { margin-top: 20px; }
+
+.home-story-copy p { max-width: none; }
+
+.home-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-fact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 3vw, 34px);
+  border-top: 4px solid var(--leaf-green);
+  border-radius: 4px 4px 18px 18px;
+  background: #f4f9f0;
+}
+
+.home-fact-card__value {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.home-fact-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.home-fact-card > p:not(.home-fact-card__value) {
+  margin: 14px 0 20px;
+  color: #39483b;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.home-fact-card a {
+  margin-top: auto;
+  color: var(--green);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.home-curriculum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto clamp(72px, 10vw, 144px);
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 22px;
+  background: var(--green);
+  color: #fff;
+}
+
+.home-curriculum .home-section-title { color: #fff; }
+
+.home-curriculum p { color: #fff; }
+
+.home-curriculum__link {
+  flex: 0 0 auto;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-curriculum__link:hover,
+.home-curriculum__link:focus-visible { background: #fff; }
+
+.curriculum-overview > p {
+  max-width: 850px;
+  color: #39483b;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.curriculum-overview > h3 {
+  margin: 36px 0 18px;
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.curriculum-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.curriculum-topic {
+  padding: 22px;
+  border-left: 4px solid var(--leaf-green);
+  border-radius: 4px 14px 14px 4px;
+  background: #f4f9f0;
+}
+
+.curriculum-topic h4 {
+  margin: 0;
+  color: var(--green);
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  font-size: 18px;
+}
+
+.curriculum-topic p {
+  margin: 10px 0 0;
+  color: #39483b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.home-hero__cta:focus-visible { outline-color: var(--gold); }
+
+@media (max-width: 680px) {
+  .home-mission,
+  .home-info-section,
+  .home-curriculum { width: min(100% - 40px, 1440px); }
+
+  .home-mission { margin-top: 48px; }
+
+  .home-facts-grid { grid-template-columns: 1fr; }
+
+  .home-curriculum { align-items: flex-start; flex-direction: column; }
 }
