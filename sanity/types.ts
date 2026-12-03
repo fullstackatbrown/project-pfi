@@ -28,7 +28,23 @@ export type Partner = {
 };
 
 export type HomepageContent = {
+  heroQuote?: string;
   missionStatement?: string;
-  visionStatement?: string;
-  valuesStatement?: string;
+  storyParagraphs?: Array<{
+    _key?: string;
+    text?: string;
+  }>;
+  financialLiteracyStats?: Array<{
+    _key?: string;
+    value?: string;
+    title?: string;
+    description?: string;
+    sourceUrl?: string;
+  }>;
+  curriculumSummary?: string;
+  curriculumTopics?: Array<{
+    _key?: string;
+    title?: string;
+    description?: string;
+  }>;
 };

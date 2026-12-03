@@ -1,42 +1,8 @@
 import {client} from "../../../sanity/lib/client";
-import {eventsQuery} from "../../../sanity/queries";
-import type {Event} from "../../../sanity/types";
+import {eventsQuery, homepageQuery} from "../../../sanity/queries";
+import type {Event, HomepageContent} from "../../../sanity/types";
 
 export const revalidate = 60;
-
-const curriculumDescription =
-  "PFI offers an adaptable six-week curriculum designed to introduce middle and high school students to essential concepts in personal finance and entrepreneurship. Through interactive games, collaborative challenges, and real-world simulations, our 60–75-minute workshops make financial education engaging, accessible, and directly applicable to students’ everyday lives.";
-
-const topics = [
-  {
-    title: "Budgeting and Smart Spending",
-    description: "Understanding needs versus wants, managing expenses, and making informed spending decisions.",
-  },
-  {
-    title: "Saving and Financial Goal Setting",
-    description: "Developing healthy saving habits, preparing for unexpected expenses, and planning for future financial goals.",
-  },
-  {
-    title: "Banking and Money Management",
-    description: "Exploring bank accounts, financial institutions, and everyday tools for managing money.",
-  },
-  {
-    title: "Credit and Debt",
-    description: "Understanding credit scores, interest rates, borrowing, and responsible debt management.",
-  },
-  {
-    title: "Investing and Wealth Building",
-    description: "Introducing compound interest, diversification, risk, and long-term investing strategies.",
-  },
-  {
-    title: "Entrepreneurship and Innovation",
-    description: "Identifying real-world problems, developing creative business solutions, and learning the fundamentals of starting a business.",
-  },
-  {
-    title: "Business Pitching and Presentation",
-    description: "Building communication, teamwork, and problem-solving skills by developing and presenting entrepreneurial ideas.",
-  },
-];
 
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -48,24 +14,40 @@ function formatDate(value: string) {
 }
 
 export default async function CurriculumPage() {
-  const events = await client.fetch<Event[]>(eventsQuery);
+  const [events, homepage] = await Promise.all([
+    client.fetch<Event[]>(eventsQuery),
+    client.fetch<HomepageContent | null>(homepageQuery),
+  ]);
+  const topics = (homepage?.curriculumTopics ?? []).filter(
+    (topic): topic is { _key?: string; title: string; description: string } =>
+      Boolean(topic.title && topic.description),
+  );
+  const hasCurriculumContent = Boolean(homepage?.curriculumSummary || topics.length > 0);
 
   return (
     <main className="page-content">
       <h1>Curriculum</h1>
-      <section aria-labelledby="curriculum-overview" className="content-section curriculum-overview">
-        <h2 id="curriculum-overview">Six-week curriculum</h2>
-        <p>{curriculumDescription}</p>
-        <h3>Topics we teach include:</h3>
-        <div className="curriculum-topic-grid">
-          {topics.map(({title, description}) => (
-            <article className="curriculum-topic" key={title}>
-              <h4>{title}</h4>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      {hasCurriculumContent ? (
+        <section aria-labelledby="curriculum-overview" className="content-section curriculum-overview">
+          <h2 id="curriculum-overview">Six-week curriculum</h2>
+          {homepage?.curriculumSummary && <p>{homepage.curriculumSummary}</p>}
+          {topics.length > 0 && (
+            <>
+              <h3>Topics we teach include:</h3>
+              <div className="curriculum-topic-grid">
+                {topics.map(({_key, title, description}, index) => (
+                  <article className="curriculum-topic" key={_key ?? `${title}-${index}`}>
+                    <h4>{title}</h4>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      ) : (
+        <p className="empty-state">Curriculum information has not been published yet.</p>
+      )}
 
       <section aria-labelledby="events-heading" className="content-section">
         <h2 id="events-heading">Workshops &amp; events</h2>

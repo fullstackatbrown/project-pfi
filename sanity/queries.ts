@@ -30,8 +30,24 @@ export const partnersQuery = `
 
 export const homepageQuery = `
   *[_type == "homepage" && _id == "homepage"][0] {
+    heroQuote,
     missionStatement,
-    visionStatement,
-    valuesStatement
+    storyParagraphs[]{
+      _key,
+      text
+    },
+    financialLiteracyStats[]{
+      _key,
+      value,
+      title,
+      description,
+      sourceUrl
+    },
+    curriculumSummary,
+    curriculumTopics[]{
+      _key,
+      title,
+      description
+    }
   }
 `;
