@@ -12,8 +12,8 @@ const navigation = [
 
 const footerContactLinks = [
   { label: "Contact Page", href: "/contact", external: false },
-  { label: "Email", href: "change this!!", external: false },
-  { label: "GitHub", href: "https://github.com, this too!!", external: true },
+  { label: "Email", href: "mailto:pfinance.initiative@gmail.com", external: false },
+  { label: "GitHub", href: "https://github.com/fullstackatbrown/project-pfi", external: true },
 ];
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {

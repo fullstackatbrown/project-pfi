@@ -10,7 +10,7 @@ export default function ContactPage() {
         <section className="statement-card">
           <h2>Email</h2>
           <p>
-            <a href="mailto:contact@example.org">contact@example.org</a>
+            <a href="mailto:pfinance.initiative@gmail.com">pfinance.initiative@gmail.com</a>
           </p>
         </section>
 
@@ -18,11 +18,11 @@ export default function ContactPage() {
           <h2>Community</h2>
           <p>
             <a
-              href="https://github.com"
+              href="https://github.com/fullstackatbrown/project-pfi"
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub Organization
+              GitHub Repository
             </a>
           </p>
         </section>
