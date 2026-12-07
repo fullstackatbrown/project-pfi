@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {coordinatesField} from './coordinatesField'
 
 export const partnerType = defineType({
   name: 'partner',
@@ -13,8 +14,9 @@ export const partnerType = defineType({
     defineField({
       name: 'address',
       type: 'string',
-      description: 'Street address, used to place the partner on the map',
+      description: 'Street address. Use "Find pin from address" under Map pin to place it on the map.',
     }),
+    coordinatesField,
     defineField({
       name: 'description',
       type: 'text',
