@@ -1,22 +1,26 @@
 import {client} from "../../../sanity/lib/client";
-import {partnersQuery} from "../../../sanity/queries";
-import type {Partner} from "../../../sanity/types";
+import {mapPlacesQuery} from "../../../sanity/queries";
+import type {MapPlace} from "../../../sanity/types";
+import {PlacesMap} from "./_components/PlacesMap";
+import {hasPin} from "./_components/places";
 
 export const revalidate = 60;
 
 export default async function MapPage() {
-  const partners = await client.fetch<Partner[]>(partnersQuery);
+  const places = await client.fetch<MapPlace[]>(mapPlacesQuery);
+  const pinned = places.filter(hasPin);
 
   return (
     <main className="page-content">
       <h1>Map</h1>
-      {partners.length > 0 ? (
+      <PlacesMap places={pinned} />
+      {places.length > 0 ? (
         <div className="location-list">
-          {partners.map((partner) => (
-            <article className="location-card" key={partner._id}>
-              <h2>{partner.name}</h2>
-              {partner.address && <p className="location-card__address">{partner.address}</p>}
-              {partner.description && <p>{partner.description}</p>}
+          {places.map((place) => (
+            <article className="location-card" key={place._id}>
+              <h2>{place.name}</h2>
+              {place.address && <p className="location-card__address">{place.address}</p>}
+              {place.description && <p>{place.description}</p>}
             </article>
           ))}
         </div>

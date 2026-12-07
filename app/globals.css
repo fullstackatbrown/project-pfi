@@ -181,6 +181,42 @@ body {
 .event-list,
 .location-list { display: grid; gap: 16px; }
 
+.places-map {
+  margin: 0 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft-green);
+}
+
+.places-map__leaflet,
+.places-map__loading {
+  height: 420px;
+  width: 100%;
+}
+
+.places-map__loading {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.places-map__name,
+.places-map__address { display: block; }
+
+.places-map__address {
+  margin: 4px 0 8px;
+  color: var(--muted);
+}
+
+.places-map .leaflet-popup-content a { color: var(--green); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .places-map__leaflet,
+  .places-map__loading { height: 320px; }
+}
+
 .event-card,
 .location-card,
 .statement-card { padding: 22px; }

@@ -22,11 +22,18 @@ export type Event = {
   topic?: string;
 };
 
-export type Partner = {
+export type Coordinates = {
+  lat: number;
+  lng: number;
+};
+
+export type MapPlace = {
   _id: string;
+  _type: "partner" | "location";
   name: string;
   address?: string;
   description?: string;
+  coordinates?: Coordinates | null;
 };
 
 export type HomepageContent = {

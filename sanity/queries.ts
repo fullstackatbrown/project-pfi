@@ -21,12 +21,15 @@ export const eventsQuery = `
   }
 `;
 
-export const partnersQuery = `
-  *[_type == "partner"] | order(name asc) {
+// Everything that can appear on the /map page: partners and locations.
+export const mapPlacesQuery = `
+  *[_type in ["partner", "location"]] | order(name asc) {
     _id,
+    _type,
     name,
     address,
-    description
+    description,
+    "coordinates": coordinates{lat, lng}
   }
 `;
 
