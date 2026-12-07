@@ -1,11 +1,13 @@
 export const peopleByGroupQuery = `
-  *[_type == "person" && group == $group] | order(name asc) {
+  *[_type == "person" && group == $group] | order(order asc, name asc) {
     _id,
     name,
+    order,
     role,
     year,
     bio,
-    image { asset, alt }
+    image { asset, alt },
+    email,
   }
 `;
 
@@ -19,12 +21,15 @@ export const eventsQuery = `
   }
 `;
 
-export const partnersQuery = `
-  *[_type == "partner"] | order(name asc) {
+// Everything that can appear on the /map page: partners and locations.
+export const mapPlacesQuery = `
+  *[_type in ["partner", "location"]] | order(name asc) {
     _id,
+    _type,
     name,
     address,
-    description
+    description,
+    "coordinates": coordinates{lat, lng}
   }
 `;
 

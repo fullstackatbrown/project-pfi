@@ -9,6 +9,7 @@ import {
   homepageType,
 } from './homepageType'
 import {partnerType} from './partnerType'
+import {locationType} from './locationType'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
@@ -19,5 +20,6 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     homepageCurriculumTopicType,
     homepageType,
     partnerType,
+    locationType,
   ],
 }

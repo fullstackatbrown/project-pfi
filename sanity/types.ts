@@ -6,10 +6,12 @@ export type SanityImage = {
 export type Person = {
   _id: string;
   name: string;
+  order?: number;
   role?: string;
   year?: string;
   bio?: string;
   image?: SanityImage;
+  email?: string;
 };
 
 export type Event = {
@@ -20,11 +22,18 @@ export type Event = {
   topic?: string;
 };
 
-export type Partner = {
+export type Coordinates = {
+  lat: number;
+  lng: number;
+};
+
+export type MapPlace = {
   _id: string;
+  _type: "partner" | "location";
   name: string;
   address?: string;
   description?: string;
+  coordinates?: Coordinates | null;
 };
 
 export type HomepageContent = {
@@ -47,4 +56,7 @@ export type HomepageContent = {
     title?: string;
     description?: string;
   }>;
+  // Kept for compatibility with content already stored in Sanity.
+  visionStatement?: string;
+  valuesStatement?: string;
 };
