@@ -29,32 +29,32 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       </header>
       {children}
       <footer className="site-footer">
-              <div className="site-footer__brand">
-                <Logo className="site-footer__logo" />
-                <span className="site-footer__tagline">
-                  People · Learning · Community
-                </span>
-              </div>
+        <div className="site-footer__brand">
+          <Logo className="site-footer__logo" />
+          <span className="site-footer__tagline">
+            People · Learning · Community
+          </span>
+        </div>
 
-              <nav className="site-footer__nav" aria-label="Contact paths">
-                {footerContactLinks.map(({ label, href, external }) =>
-                  external ? (
-                    <a
-                      key={href}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {label}
-                    </a>
-                  ) : (
-                    <Link key={href} href={href}>
-                      {label}
-                    </Link>
-                  )
-                )}
-              </nav>
-            </footer>
+        <nav className="site-footer__nav" aria-label="Contact paths">
+          {footerContactLinks.map(({ label, href, external }) =>
+            external ? (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {label}
+              </a>
+            ) : (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
+            )
+          )}
+        </nav>
+      </footer>
     </div>
   );
 }

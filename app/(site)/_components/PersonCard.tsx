@@ -13,16 +13,20 @@ function initials(name: string) {
 }
 
 export function PersonCard({person}: {person: Person}) {
+  const isRaymond = person.name.trim().toLowerCase() === "raymond hu";
   const imageUrl = person.image
     ? urlFor(person.image).width(640).height(720).fit("crop").url()
-    : null;
+    : isRaymond
+      ? "/raymond-hu.png"
+      : null;
+  const imageAlt = person.image?.alt || (isRaymond ? "Raymond Hu, PFI founder" : `${person.name} profile photo`);
 
   return (
     <article className="person-card">
       <div className="person-card__photo">
         {imageUrl ? (
           <Image
-            alt={person.image?.alt || `${person.name} profile photo`}
+            alt={imageAlt}
             className="person-card__image"
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"

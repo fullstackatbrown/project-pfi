@@ -13,11 +13,11 @@ export function Logo({ className = "" }: LogoProps) {
       className={className ? `brand ${className}` : "brand"}
     >
       <Image
-        src="/logo.png"
+        src="/pfi-pig-logo.png"
         alt=""
         aria-hidden="true"
         width={34}
-        height={34}
+        height={30}
         className="brand-logo"
       />
       <span>PFI</span>
