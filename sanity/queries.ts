@@ -33,6 +33,21 @@ export const mapPlacesQuery = `
   }
 `;
 
+export const joinUsQuery = `
+  *[_type == "joinUs" && _id == "joinUs"][0] {
+    heading,
+    intro,
+    mentorHeading,
+    mentorDescription,
+    mentorLinkLabel,
+    mentorLinkUrl,
+    menteeHeading,
+    menteeDescription,
+    menteeLinkLabel,
+    menteeLinkUrl
+  }
+`;
+
 export const homepageQuery = `
   *[_type == "homepage" && _id == "homepage"][0] {
     heroQuote,

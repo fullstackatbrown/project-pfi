@@ -17,6 +17,11 @@ export const locationType = defineType({
             description: 'Street address. Use "Find pin from address" under Map pin to place it on the map.'
         }),
         coordinatesField,
+        defineField({
+            name: 'description',
+            type: 'text',
+            rows: 4,
+        }),
     ],
     preview: {
         select: {title: 'name', subtitle: 'address'},

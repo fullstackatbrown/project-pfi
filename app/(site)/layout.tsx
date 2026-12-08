@@ -4,9 +4,8 @@ import { Logo } from "../../components/layout/Logo";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "Curriculum", href: "/curriculum" },
-  { label: "Members", href: "/members" },
-  { label: "Mentors", href: "/mentors" },
-  { label: "Mentees", href: "/mentees" },
+  { label: "Our Team", href: "/team" },
+  { label: "Join Us", href: "/join-us" },
   { label: "Map", href: "/map" },
 ];
 

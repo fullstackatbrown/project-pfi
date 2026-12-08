@@ -10,7 +10,7 @@ import {
   PROVIDENCE_CENTER,
   TILE_ATTRIBUTION,
   TILE_URL,
-  directionsUrl,
+  USING_FALLBACK_OSM_TILES,
   pinIcon,
 } from "../../../../components/map/mapConfig";
 import type {PinnedPlace} from "./places";
@@ -35,7 +35,11 @@ export default function LeafletPlacesMap({places}: {places: PinnedPlace[]}) {
       zoom={CITY_ZOOM}
       // Don't hijack page scrolling; zoom with the +/- buttons or pinch.
       scrollWheelZoom={false}
-      className="places-map__leaflet"
+      className={
+        USING_FALLBACK_OSM_TILES
+          ? "places-map__leaflet places-map__leaflet--osm-fallback"
+          : "places-map__leaflet"
+      }
     >
       <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
       <FitToPins places={places} />
@@ -44,9 +48,7 @@ export default function LeafletPlacesMap({places}: {places: PinnedPlace[]}) {
           <Popup>
             <strong className="places-map__name">{place.name}</strong>
             {place.address && <span className="places-map__address">{place.address}</span>}
-            <a href={directionsUrl(place.coordinates)} target="_blank" rel="noopener noreferrer">
-              Get directions
-            </a>
+            <a href={`#place-${place._id}`}>See more</a>
           </Popup>
         </Marker>
       ))}

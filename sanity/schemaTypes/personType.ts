@@ -1,7 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
 /**
- * A person shown on the Members, Mentors or Mentees page, chosen by `group`.
+ * A person shown on the Our Team page, under either the Team or Mentors group.
  */
 export const personType = defineType({
   name: 'person',
@@ -16,12 +16,11 @@ export const personType = defineType({
     defineField({
       name: 'group',
       type: 'string',
-      description: 'Which page this person appears on',
+      description: 'Which section of the Our Team page this person appears in',
       options: {
         list: [
           {title: 'Member', value: 'member'},
           {title: 'Mentor', value: 'mentor'},
-          {title: 'Mentee', value: 'mentee'},
         ],
         layout: 'radio',
       },

@@ -1,6 +1,11 @@
+"use client";
+
+import {useState} from "react";
 import Image from "next/image";
 import {urlFor} from "../../../sanity/lib/image";
 import type {Person} from "../../../sanity/types";
+
+const BIO_TRUNCATE_LENGTH = 140;
 
 function initials(name: string) {
   return name
@@ -13,13 +18,15 @@ function initials(name: string) {
 }
 
 export function PersonCard({person}: {person: Person}) {
+  const [expanded, setExpanded] = useState(false);
   const isRaymond = person.name.trim().toLowerCase() === "raymond hu";
   const imageUrl = person.image
-    ? urlFor(person.image).width(640).height(720).fit("crop").url()
+    ? urlFor(person.image).width(640).height(640).fit("crop").url()
     : isRaymond
       ? "/raymond-hu.png"
       : null;
   const imageAlt = person.image?.alt || (isRaymond ? "Raymond Hu, PFI founder" : `${person.name} profile photo`);
+  const isLongBio = Boolean(person.bio && person.bio.length > BIO_TRUNCATE_LENGTH);
 
   return (
     <article className="person-card">
@@ -50,7 +57,20 @@ export function PersonCard({person}: {person: Person}) {
             {person.email}
           </a>
         )}
-        {person.bio && <p className="person-card__bio">{person.bio}</p>}
+        {person.bio && (
+          <p className={`person-card__bio${isLongBio && !expanded ? " person-card__bio--clamped" : ""}`}>
+            {person.bio}
+          </p>
+        )}
+        {isLongBio && (
+          <button
+            className="person-card__see-more"
+            onClick={() => setExpanded((value) => !value)}
+            type="button"
+          >
+            {expanded ? "See less" : "See more"}
+          </button>
+        )}
       </div>
     </article>
   );

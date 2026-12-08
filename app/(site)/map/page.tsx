@@ -15,15 +15,18 @@ export default async function MapPage() {
       <h1>Map</h1>
       <PlacesMap places={pinned} />
       {places.length > 0 ? (
-        <div className="location-list">
-          {places.map((place) => (
-            <article className="location-card" key={place._id}>
-              <h2>{place.name}</h2>
-              {place.address && <p className="location-card__address">{place.address}</p>}
-              {place.description && <p>{place.description}</p>}
-            </article>
-          ))}
-        </div>
+        <>
+          <h2 className="page-content__subheading location-list__heading">Our Partners</h2>
+          <div className="location-list">
+            {places.map((place) => (
+              <article className="location-card" id={`place-${place._id}`} key={place._id}>
+                <h3>{place.name}</h3>
+                {place.address && <p className="location-card__address">{place.address}</p>}
+                {place.description && <p>{place.description}</p>}
+              </article>
+            ))}
+          </div>
+        </>
       ) : (
         <p className="empty-state">No partner locations have been published yet.</p>
       )}
