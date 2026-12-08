@@ -10,6 +10,7 @@ import {
 } from './homepageType'
 import {partnerType} from './partnerType'
 import {locationType} from './locationType'
+import {joinUsType} from './joinUsType'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
@@ -21,5 +22,6 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     homepageType,
     partnerType,
     locationType,
+    joinUsType,
   ],
 }

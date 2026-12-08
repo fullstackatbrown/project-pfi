@@ -35,17 +35,25 @@ export default async function HomePage() {
         <h1 className="home-hero__title" id="home-title">
           Personal Finance<br />Initiative
         </h1>
-        <div aria-hidden="true" className="home-hero__green-panel home-hero__green-panel--dark" />
-        <div aria-hidden="true" className="home-hero__green-panel home-hero__green-panel--light" />
+        <div aria-hidden="true" className="home-hero__accent-band" />
         <aside className="home-hero__quote">
-          {homepage?.heroQuote && <blockquote>{homepage.heroQuote}</blockquote>}
-          <Link aria-label="Scroll to our mission" className="home-hero__cta" href="#mission">
-            <svg aria-hidden="true" viewBox="0 0 64 24">
-              <path d="M1 12h58M48 2l11 10-11 10" />
-            </svg>
-          </Link>
+          {homepage?.heroQuote && (
+            <div className="home-hero__quote-content">
+              <blockquote>{homepage.heroQuote}</blockquote>
+            </div>
+          )}
+          <div className="home-hero__cta-group">
+            <Link className="home-hero__cta home-hero__cta--primary" href="#mission">
+              Explore
+              <svg aria-hidden="true" className="home-hero__cta-icon" viewBox="0 0 24 24">
+                <path d="M12 4v14M6 12l6 6 6-6" />
+              </svg>
+            </Link>
+            <Link className="home-hero__cta home-hero__cta--secondary" href="/join-us">
+              Join Us
+            </Link>
+          </div>
         </aside>
-        <span aria-hidden="true" className="home-hero__mascot" />
       </section>
 
       {!hasHomepageContent && (
@@ -54,45 +62,53 @@ export default async function HomePage() {
 
       {homepage?.missionStatement && (
         <section aria-labelledby="mission-title" className="home-mission" id="mission">
-          <h2 className="home-section-title" id="mission-title">Mission Statement</h2>
-          <p>{homepage.missionStatement}</p>
+          <div className="home-mission__inner">
+            <h2 className="home-section-title" id="mission-title">Mission Statement</h2>
+            <p>{homepage.missionStatement}</p>
+          </div>
         </section>
       )}
 
       {storyParagraphs.length > 0 && (
         <section aria-labelledby="story-title" className="home-about" id="about">
-          <h2 id="story-title">Our Story: Built by Youth, for Youth</h2>
-          <div className="home-story-copy">
-            {storyParagraphs.map((paragraph, index) => (
-              <p key={paragraph._key ?? `story-${index}`}>{paragraph.text}</p>
-            ))}
+          <div className="home-about__inner">
+            <h2 className="home-section-title" id="story-title">Our Story: Built by Youth, for Youth</h2>
+            <div className="home-story-copy">
+              {storyParagraphs.map((paragraph, index) => (
+                <p key={paragraph._key ?? `story-${index}`}>{paragraph.text}</p>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
       {financialLiteracyStats.length > 0 && (
         <section aria-labelledby="literacy-facts-title" className="home-info-section">
-          <h2 className="home-section-title" id="literacy-facts-title">Why Financial Education Matters</h2>
-          <div className="home-facts-grid">
-            {financialLiteracyStats.map(({_key, value, title, description, sourceUrl}, index) => (
-              <article className="home-fact-card" key={_key ?? `${title}-${index}`}>
-                <p className="home-fact-card__value">{value}</p>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                {sourceUrl && <a href={sourceUrl} rel="noreferrer" target="_blank">Source</a>}
-              </article>
-            ))}
+          <div className="home-info-section__inner">
+            <h2 className="home-section-title" id="literacy-facts-title">Why Financial Education Matters</h2>
+            <div className="home-facts-grid">
+              {financialLiteracyStats.map(({_key, value, title, description, sourceUrl}, index) => (
+                <article className="home-fact-card" key={_key ?? `${title}-${index}`}>
+                  <p className="home-fact-card__value">{value}</p>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  {sourceUrl && <a href={sourceUrl} rel="noreferrer" target="_blank">Source</a>}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
       {homepage?.curriculumSummary && (
         <section aria-labelledby="curriculum-overview-title" className="home-curriculum">
-          <div>
-            <h2 className="home-section-title" id="curriculum-overview-title">Our Curriculum</h2>
-            <p>{homepage.curriculumSummary}</p>
+          <div className="home-curriculum__inner">
+            <div>
+              <h2 className="home-section-title" id="curriculum-overview-title">Our Curriculum</h2>
+              <p>{homepage.curriculumSummary}</p>
+            </div>
+            <Link className="home-curriculum__link" href="/curriculum">Explore the curriculum</Link>
           </div>
-          <Link className="home-curriculum__link" href="/curriculum">Explore the curriculum</Link>
         </section>
       )}
     </main>

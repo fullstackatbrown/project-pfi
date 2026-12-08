@@ -36,6 +36,19 @@ export type MapPlace = {
   coordinates?: Coordinates | null;
 };
 
+export type JoinUsContent = {
+  heading?: string;
+  intro?: string;
+  mentorHeading?: string;
+  mentorDescription?: string;
+  mentorLinkLabel?: string;
+  mentorLinkUrl?: string;
+  menteeHeading?: string;
+  menteeDescription?: string;
+  menteeLinkLabel?: string;
+  menteeLinkUrl?: string;
+};
+
 export type HomepageContent = {
   heroQuote?: string;
   missionStatement?: string;

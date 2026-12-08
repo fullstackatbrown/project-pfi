@@ -34,7 +34,7 @@ export default async function CurriculumPage() {
           {topics.length > 0 && (
             <>
               <h3>Topics we teach include:</h3>
-              <div className="curriculum-topic-grid">
+              <div className="curriculum-topic-list">
                 {topics.map(({_key, title, description}, index) => (
                   <article className="curriculum-topic" key={_key ?? `${title}-${index}`}>
                     <h4>{title}</h4>

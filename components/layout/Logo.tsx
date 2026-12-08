@@ -16,11 +16,12 @@ export function Logo({ className = "" }: LogoProps) {
         src="/pfi-pig-logo.png"
         alt=""
         aria-hidden="true"
-        width={34}
-        height={30}
+        width={60}
+        height={60}
         className="brand-logo"
       />
-      <span>PFI</span>
+      <span className="brand-divider" aria-hidden="true" />
+      <span className="brand-wordmark">Personal Finance Initiative</span>
     </Link>
   );
 }
